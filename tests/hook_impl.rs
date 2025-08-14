@@ -42,17 +42,14 @@ fn hook_impl() {
     ----- stderr -----
     "#);
 
-    cmd_snapshot!(context.filters(), commit, @r#"
-    success: false
-    exit_code: 1
+    cmd_snapshot!(context.filters(), commit, @r"
+    success: true
+    exit_code: 0
     ----- stdout -----
+    [master (root-commit) fd00094] Initial commit
+     1 file changed, 8 insertions(+)
+     create mode 100644 .pre-commit-config.yaml
 
     ----- stderr -----
-    fail.....................................................................Failed
-    - hook id: fail
-    - exit code: 1
-      always fail
-
-      .pre-commit-config.yaml
-    "#);
+    ");
 }

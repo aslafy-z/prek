@@ -1,0 +1,64 @@
+---
+source: src/config.rs
+expression: config
+---
+Config {
+    repos: [
+        Remote(
+            RemoteRepo {
+                repo: Url {
+                    scheme: "https",
+                    cannot_be_a_base: false,
+                    username: "",
+                    password: None,
+                    host: Some(
+                        Domain(
+                            "github.com",
+                        ),
+                    ),
+                    port: None,
+                    path: "/some/repo",
+                    query: None,
+                    fragment: None,
+                },
+                rev: "1234567",
+                hooks: [
+                    RemoteHook {
+                        id: "some-hook",
+                        name: None,
+                        entry: None,
+                        language: None,
+                        options: HookOptions {
+                            alias: None,
+                            files: None,
+                            exclude: None,
+                            types: None,
+                            types_or: None,
+                            exclude_types: None,
+                            additional_dependencies: None,
+                            args: None,
+                            always_run: None,
+                            fail_fast: None,
+                            pass_filenames: None,
+                            description: None,
+                            language_version: None,
+                            log_file: None,
+                            require_serial: None,
+                            stages: None,
+                            verbose: None,
+                            minimum_prek_version: None,
+                        },
+                    },
+                ],
+            },
+        ),
+    ],
+    default_install_hook_types: None,
+    default_language_version: None,
+    default_stages: None,
+    files: None,
+    exclude: None,
+    fail_fast: None,
+    minimum_prek_version: None,
+    ci: None,
+}

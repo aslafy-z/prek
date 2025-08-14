@@ -243,6 +243,23 @@ impl Stage {
     }
 }
 
+fn deserialize_rev_as_string<'de, D>(deserializer: D) -> Result<String, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum StringOrNumber {
+        String(String),
+        Number(serde_yaml::Number),
+    }
+
+    match StringOrNumber::deserialize(deserializer)? {
+        StringOrNumber::String(s) => Ok(s),
+        StringOrNumber::Number(n) => Ok(n.to_string()),
+    }
+}
+
 fn deserialize_minimum_version<'de, D>(deserializer: D) -> Result<Option<String>, D::Error>
 where
     D: Deserializer<'de>,
@@ -651,6 +668,7 @@ impl<'de> Deserialize<'de> for Repo {
             RepoLocation::Remote(url) => {
                 #[derive(Deserialize)]
                 struct _RemoteRepo {
+                    #[serde(deserialize_with = "deserialize_rev_as_string")]
                     rev: String,
                     hooks: Vec<RemoteHook>,
                 }
@@ -1345,6 +1363,13 @@ mod tests {
     fn test_read_manifest() -> Result<()> {
         let manifest = read_manifest(Path::new("tests/fixtures/uv-pre-commit-hooks.yaml"))?;
         insta::assert_debug_snapshot!(manifest);
+        Ok(())
+    }
+
+    #[test]
+    fn test_numeric_rev() -> Result<()> {
+        let config = read_config(Path::new("tests/fixtures/numeric-rev.yaml"))?;
+        insta::assert_debug_snapshot!(config);
         Ok(())
     }
 
